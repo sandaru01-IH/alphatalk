@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0A0A0A;
+  color: #F5F5F5;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #F5C518; }
+
+/* Selection */
+::selection {
+  background: #F5C518;
+  color: #0A0A0A;
+}
+
+/* Mic drop shake animation */
+@keyframes shake {
+  0%,100% { transform: translate(0,0) rotate(0deg); }
+  10% { transform: translate(-10px, 2px) rotate(-0.5deg); }
+  20% { transform: translate(10px, -2px) rotate(0.5deg); }
+  30% { transform: translate(-8px, 2px) rotate(-0.3deg); }
+  40% { transform: translate(8px, -1px) rotate(0.3deg); }
+  50% { transform: translate(-5px, 1px) rotate(-0.2deg); }
+  60% { transform: translate(5px, -1px) rotate(0.2deg); }
+  70% { transform: translate(-3px, 0px) rotate(0deg); }
+  80% { transform: translate(3px, 0px) rotate(0deg); }
+  90% { transform: translate(-1px, 0px) rotate(0deg); }
+}
+
+.shake {
+  animation: shake 0.5s ease-out forwards;
+}
+
+/* Yellow line slide animation */
+@keyframes slideIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Waveform animation */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
